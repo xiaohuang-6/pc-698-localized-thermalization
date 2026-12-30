@@ -1,7 +1,7 @@
 {
   "aizenman_molchanov_bounds": [
     {
-      "b_AM_optimal": {
+      "b_AM_best_s": {
         "lower": "57.08391839763994994256604",
         "mid": "57.08391839763994994256604",
         "radius": 3.869696414937367e-79,
@@ -27,7 +27,7 @@
       "s_star_at_1p25_bAM": 0.18243447473884206
     },
     {
-      "b_AM_optimal": {
+      "b_AM_best_s": {
         "lower": "16.30969097075427141216172",
         "mid": "16.30969097075427141216172",
         "radius": 1.1894161793449626e-79,
@@ -53,7 +53,7 @@
       "s_star_at_1p25_bAM": 0.18243447473884206
     },
     {
-      "b_AM_optimal": {
+      "b_AM_best_s": {
         "lower": "9.513986399606658323761006",
         "mid": "9.513986399606658323761006",
         "radius": 6.3025269493286025e-80,
@@ -79,7 +79,7 @@
       "s_star_at_1p25_bAM": 0.18243447473884206
     },
     {
-      "b_AM_optimal": {
+      "b_AM_best_s": {
         "lower": "8.154845485377135706080862",
         "mid": "8.154845485377135706080862",
         "radius": 2.956757091957715e-80,
@@ -105,7 +105,7 @@
       "s_star_at_1p25_bAM": 0.18243447473884206
     },
     {
-      "b_AM_optimal": {
+      "b_AM_best_s": {
         "lower": "7.248751542557453960960767",
         "mid": "7.248751542557453960960767",
         "radius": 4.683766898397353e-80,
@@ -131,7 +131,7 @@
       "s_star_at_1p25_bAM": 0.18243447473884206
     },
     {
-      "b_AM_optimal": {
+      "b_AM_best_s": {
         "lower": "6.116134114032851779560647",
         "mid": "6.116134114032851779560647",
         "radius": 3.317399909332959e-80,
@@ -157,6 +157,7 @@
       "s_star_at_1p25_bAM": 0.18243447473884206
     }
   ],
+  "aizenman_molchanov_note": "b_AM(dm) = e*(1+dm)/dm gives the best exponent s in (0,1) within this single-site fractional-moment sufficient estimate (factor 4/e below s=1/2). It is NOT a sharp or necessary localization threshold: standard 1D spectral theory yields almost-sure exponential localization for any nonzero bounded i.i.d. mass disorder without such a pinning condition.",
   "arb_dps": 80,
   "finite_N_causal_cones": [
     {

@@ -1,7 +1,8 @@
-"""Theorem 4: Finite-R Birkhoff bad-cluster energy-leakage bound, quantitative bad-mode
-fraction measurements (R=1 4-wave), exact cluster-size tail verification, and 80-dps Arb
-analysis distinguishing super-polynomial persistence T(g) >> g^{-n} (e.g. De Roeck-Huveneers-
-Prosniak 2025 Theorem 1) from a genuine positive thermalization threshold g_c > 0.
+"""Theorem 4: Fixed-cutoff Lie-series bad-cluster decomposition (NO g^{-2} or g^{-(R+1)} lower bound
+claimed — withdrawn because f_bad(delta, tau=g) is not controlled uniformly as g -> 0), empirical
+low-10% mode fraction in cross-band bad clusters at fixed tau = 1e-4, and 80-dps Arb analysis
+distinguishing super-polynomial persistence T(g) >> g^{-n} (e.g. De Roeck-Huveneers-Prosniak
+2025 Theorem 1) from a genuine positive thermalization threshold g_c > 0.
 """
 
 from __future__ import annotations
@@ -50,27 +51,21 @@ def symbolic_leakage_bound() -> dict:
     g, delta, tau, t, C_osc, C_rem, C_tail, C_bad, eta = sp.symbols(
         "g delta tau t C_osc C_rem C_tail C_bad eta", positive=True
     )
-    # 1. R=1 bad-cluster energy balance:
+    # 1. Fixed-cutoff (delta > 0, tau > 0) algebraic R=1 decomposition:
     #    Let B(delta, tau) be the union of modes involved in any 4-wave tuple with |Delta| < delta and |A| > tau.
-    #    Decompose modes into finite bad clusters C_alpha and good isolated modes.
-    #    For every cluster C_alpha meeting B_0.1, exact energy leakage across its boundary satisfies:
-    #      d/dt E_tilde(C_alpha) = {E_tilde(C_alpha), H_4^{tail} + g^2 H_6^{rem}(delta, tau)}.
-    #    Therefore:
-    #      f_upper(t) <= f_bad_energy(delta, tau) + C_osc * (g / delta) + C_tail * g * tau * t + C_rem * (g^2 / delta) * t.
-    #    Choosing fixed delta = delta_0(eta) s.t. f_bad_energy(delta_0) <= eta/4 and tau = g:
-    #      f_upper(t) <= eta/4 + (C_osc/delta_0) g + (C_tail + C_rem/delta_0) g^2 t.
-    #    Setting the remaining terms <= 3*eta/4 for g <= delta_0 * eta / (4 * C_osc) gives:
-    #      T_eta(g) >= [eta / (2 * (C_tail + C_rem/delta_0))] * g^{-2}!
+    #    Formally, at fixed cutoffs (conditional on a uniform local-amplitude bound):
+    #      f_upper(t) <= f_bad_low10(delta, tau) + C_osc * (g / delta) + C_tail * g * tau * t + C_rem * (g^2 / delta) * t.
+    #    WITHDRAWN LOWER BOUNDS: We do NOT prove that f_bad_low10(delta, tau=g) <= eta/4 uniformly as g -> 0
+    #    (at fixed delta > 0, candidate triples with |A| > tau grow as ~(ln(1/tau))^3 -> inf as tau -> 0),
+    #    nor do we prove uniform non-percolation across all coupled orders R. Therefore NO T_eta(g) >= c_1 g^{-2}
+    #    or T_eta^{(R)}(g) >= c_R g^{-(R+1)} bound is claimed here.
     bound_R1 = C_bad * delta + C_osc * g / delta + C_tail * g * tau * t + C_rem * g**2 / delta * t
     sub_R1 = sp.simplify(bound_R1.subs({tau: g}))
     assert sp.simplify(sub_R1 - (C_bad * delta + C_osc * g / delta + (C_tail + C_rem / delta) * g**2 * t)) == 0
 
-    # 2. General order-R deterministic Gronwall exponent:
-    #    Eliminating all non-resonant vertices of orders 1..R leaves remainder O(g^{R+1}) =>
-    #      T_eta^{(R)}(g) >= c_R(eta) * g^{-(R+1)}  (deterministic L1 bound, no RPA needed!).
-    #    Compare with De Roeck-Huveneers-Prosniak (2025) Theorem 1 equilibrium bound:
-    #      C_k(t) <= C_n * (lambda^{c_n} + (lambda^n t)^2)  =>  T(lambda) >= c_n' * lambda^{-n} for all n >= 1!
-    #    Check optimal-order envelope for model coefficient c_R = (R / A)^{-R} (Gevrey/factorial growth):
+    # 2. Comparison with De Roeck-Huveneers-Prosniak (2025) Theorem 1 equilibrium bound:
+    #      C_k(t) <= C_n * (lambda^{c_n} + (lambda^n t)^2)  =>  T(lambda) >= c_n' * lambda^{-n} for all n >= 1.
+    #    Optimal-order envelope for model coefficient c_R = (R / A)^{-R} (Gevrey/factorial growth):
     #      max_{R >= 1} (A / (R * g))^R = exp(A / (e * g))!
     #    Verify exact stationary point of h(R) = R * ln(A / (R * g))!
     R_s, A_s = sp.symbols("R A", positive=True)
@@ -211,8 +206,8 @@ def measure_bad_cluster_stats(n: int = 64, dm: float = 0.5, b: float = 3.0, n_re
             "tau": tau,
             "bad_mode_frac_mean": float(np.mean(st["bad_frac"])),
             "bad_mode_frac_std": float(np.std(st["bad_frac"])),
-            "leaked_energy_bound_R1_mean": float(np.mean(st["bad_low10_frac"])),
-            "leaked_energy_bound_R1_max": float(np.max(st["bad_low10_frac"])),
+            "frac_low10_in_cross_bad_clusters_mean": float(np.mean(st["bad_low10_frac"])),
+            "frac_low10_in_cross_bad_clusters_max": float(np.max(st["bad_low10_frac"])),
             "max_bad_cluster_over_N_mean": float(np.mean(st["max_cluster_over_N"])),
             "mean_bad_cluster_size": float(np.mean(st["mean_cluster"])),
             "mean_n_cross_clusters": float(np.mean(st["n_cross_clusters"])),
@@ -283,12 +278,12 @@ def main() -> None:
     bf = [r["bad_mode_frac_mean"] for r in bad_stats["rows"]]
     assert all(bf[i] <= bf[i + 1] + 1e-12 for i in range(len(bf) - 1))
 
-    # Extract delta_0 at which R=1 leaked-energy bound <= 0.05 (5% tolerance example!).
-    d_5pct = [r["delta"] for r in bad_stats["rows"] if r["leaked_energy_bound_R1_mean"] <= 0.05]
+    # Extract delta at which fixed-tau (1e-4) fraction of low-10% modes in cross-band bad clusters <= 0.05.
+    d_5pct = [r["delta"] for r in bad_stats["rows"] if r["frac_low10_in_cross_bad_clusters_mean"] <= 0.05]
     max_d_5pct = max(d_5pct) if d_5pct else None
 
     out = {
-        "theorem": "T4_finite_R_bad_cluster_bound_and_superpoly_envelope",
+        "theorem": "T4_fixed_cutoff_bad_clusters_and_superpoly_templates",
         "arb_dps": common.ARB_DPS,
         "symbolic": sym,
         "bad_cluster_R1_ensemble": bad_stats,
@@ -297,21 +292,23 @@ def main() -> None:
             "bad_frac_delta_1e4": [r["bad_mode_frac_mean"] for r in bad_stats["rows"] if r["delta"] == 1e-4][0],
             "bad_frac_delta_1e3": [r["bad_mode_frac_mean"] for r in bad_stats["rows"] if r["delta"] == 1e-3][0],
             "bad_frac_delta_1e2": [r["bad_mode_frac_mean"] for r in bad_stats["rows"] if r["delta"] == 1e-2][0],
-            "leaked_bound_delta_1e4": [r["leaked_energy_bound_R1_mean"] for r in bad_stats["rows"] if r["delta"] == 1e-4][0],
-            "max_delta_for_5pct_leaked_R1": max_d_5pct,
+            "low10_cross_bad_frac_delta_1e4": [r["frac_low10_in_cross_bad_clusters_mean"] for r in bad_stats["rows"] if r["delta"] == 1e-4][0],
+            "max_delta_for_5pct_low10_cross_bad_tau_1e4": max_d_5pct,
             "g_cross_gamma6_exp_inv_sqrtg": arb_env["crossover_g_for_exp_inv_sqrtg"]["gamma_6"],
             "g_cross_gamma8_exp_inv_sqrtg": arb_env["crossover_g_for_exp_inv_sqrtg"]["gamma_8"],
         },
         "honest_caveats": [
-            "Theorem 4 proves an exact finite-volume, finite-R canonical bad-cluster bound conditional on a uniform local-amplitude bound (bootstrapped on finite times).",
-            "De Roeck-Huveneers-Prosniak (2025, arXiv:2308.11243, Theorem 1) prove unconditional super-polynomial persistence for the invariant Gibbs equilibrium measure on the random-frequency Klein-Gordon model, not the out-of-equilibrium lowest-10% random-phase PC-698 protocol.",
+            "WITHDRAWN: No T_eta(g) >= c_1 g^{-2} or T_eta^{(R)}(g) >= c_R g^{-(R+1)} lower bound is claimed, because we do not prove that f_bad(delta, tau=g) stays below eta/4 uniformly as tau = g -> 0 (at fixed delta > 0, candidate triples with |A| > tau grow as ~(ln(1/tau))^3 -> inf).",
+            "The bad-cluster table reports only the empirical fraction of low-10% modes lying in cross-band bad clusters at fixed tau = 1e-4 (N = 64, 8 realizations), NOT a rigorous leaked-energy bound as g -> 0.",
+            "Any finite-order Lie-series energy bound outside Gibbs equilibrium also requires uniform local-amplitude control.",
+            "De Roeck-Huveneers-Prosniak (2025, arXiv:2308.11243v2, Theorem 1) prove unconditional super-polynomial persistence for the invariant Gibbs equilibrium measure on the random-frequency Klein-Gordon model, not the out-of-equilibrium lowest-10% random-phase PC-698 protocol.",
             "Super-polynomial lower bounds T(g) >> g^{-n} do NOT prove a positive threshold g_c > 0; both questions remain open in the thermodynamic limit N -> inf, t -> inf.",
         ],
     }
     common.write_json_deterministic(common.DATA_DIR / "results_t4.json", out)
     print(f"T4 OK | bad_frac(1e-4)={out['verify_key_numbers']['bad_frac_delta_1e4']:.4f} "
           f"| bad_frac(1e-3)={out['verify_key_numbers']['bad_frac_delta_1e3']:.4f} "
-          f"| leaked_R1(1e-4)={out['verify_key_numbers']['leaked_bound_delta_1e4']:.4f} "
+          f"| low10_cross_bad(1e-4)={out['verify_key_numbers']['low10_cross_bad_frac_delta_1e4']:.4f} "
           f"| max_d_5pct={max_d_5pct}")
 
 

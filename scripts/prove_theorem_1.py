@@ -1,5 +1,6 @@
 """Theorem 1: Exact spectral enclosure, kinematic channel closures, frequency-shell causal cone,
-exact Aizenman-Molchanov fractional-moment localization threshold, and transfer-matrix Lyapunov profile.
+best-s single-site Aizenman-Molchanov fractional-moment sufficient bound (not a sharp threshold),
+and transfer-matrix Lyapunov profile.
 """
 
 from __future__ import annotations
@@ -144,12 +145,12 @@ def compute_am_table() -> list[dict]:
         # Verify rho(1/2; b_half, dm) = 1 identically.
         rho_half_crit = common.aizenman_molchanov_rho(flint.arb("0.5"), b_half, dm)
         assert abs(rho_half_crit - flint.arb(1)) < flint.arb("1e-75")
-        # Verify sharp improvement factor b_half / b_am = 4 / e.
+        # Verify best-s improvement factor b_half / b_am = 4 / e for this sufficient estimate.
         assert abs(b_half / b_am - flint.arb(4) / flint.arb(1).exp()) < flint.arb("1e-75")
 
         rows.append({
             "delta_m": float(dm_str),
-            "b_AM_optimal": common.arb_interval_dict(b_am, 25),
+            "b_AM_best_s": common.arb_interval_dict(b_am, 25),
             "b_AM_s_half": common.arb_interval_dict(b_half, 25),
             "certified_by_AM_at_b3": certified_at_b3,
             "rho_at_b3": float(rho3) if certified_at_b3 else None,
@@ -326,6 +327,12 @@ def main() -> None:
         "arb_dps": common.ARB_DPS,
         "symbolic": sym,
         "aizenman_molchanov_bounds": am_rows,
+        "aizenman_molchanov_note": (
+            "b_AM(dm) = e*(1+dm)/dm gives the best exponent s in (0,1) within this single-site "
+            "fractional-moment sufficient estimate (factor 4/e below s=1/2). It is NOT a sharp or "
+            "necessary localization threshold: standard 1D spectral theory yields almost-sure exponential "
+            "localization for any nonzero bounded i.i.d. mass disorder without such a pinning condition."
+        ),
         "spectral_enclosures_and_closures": spec_rows,
         "finite_N_causal_cones": closure_rows,
         "lyapunov_profiles": lyap_rows,
@@ -343,7 +350,7 @@ def main() -> None:
             "b3_dm05_omega_max": float(b3_dm05["omega_max"]["mid"]),
             "b3_dm05_gap_1_to_3": float(b3_dm05["gap_1_to_3"]["mid"]),
             "b3_dm05_gap_1_to_5": float(b3_dm05["gap_1_to_5"]["mid"]),
-            "b_AM_dm05": float([r for r in am_rows if r["delta_m"] == 0.5][0]["b_AM_optimal"]["mid"]),
+            "b_AM_dm05": float([r for r in am_rows if r["delta_m"] == 0.5][0]["b_AM_best_s"]["mid"]),
             "b_AM_s_half_dm05": float([r for r in am_rows if r["delta_m"] == 0.5][0]["b_AM_s_half"]["mid"]),
         },
     }

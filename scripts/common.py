@@ -122,7 +122,11 @@ def aizenman_molchanov_rho(s: flint.arb, b: flint.arb, dm: flint.arb) -> flint.a
 
 
 def aizenman_molchanov_b_crit(dm: flint.arb) -> flint.arb:
-    """Exact optimal pinning threshold b_AM(dm) = e * (1 + dm) / dm where inf_{s in (0,1)} rho(s; b, dm) = 1."""
+    """Best-s pinning bound b_AM(dm) = e * (1 + dm) / dm for one single-site fractional-moment sufficient estimate.
+
+    Not a sharp or necessary threshold: standard 1D spectral theory gives a.s. exponential localization
+    for any nonzero bounded i.i.d. mass disorder without requiring b > b_AM(dm).
+    """
     one = flint.arb(1)
     return flint.arb(1).exp() * (one + dm) / dm
 

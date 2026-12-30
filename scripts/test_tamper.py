@@ -193,7 +193,7 @@ def main() -> None:
         w_max_19 = math.sqrt(5.9 / 0.5)
         record("T33_kinematic_1to3_fails_below_b2", (3.0 * w_min_19 - w_max_19) < 0.0)
 
-        # T34: Optimal Aizenman-Molchanov s* strictly beats s = 0.5 at b = 1.25 * b_AM(0.5).
+        # T34: Best-s exponent s* minimizes the single-site fractional-moment sufficient bound (beats s=0.5 and s*+0.05).
         dm_arb = flint.arb("0.5")
         b_test = common.aizenman_molchanov_b_crit(dm_arb) * flint.arb("1.25")
         A_t = b_test * dm_arb / (flint.arb(1) + dm_arb)
@@ -201,7 +201,7 @@ def main() -> None:
         rho_opt = common.aizenman_molchanov_rho(s_opt, b_test, dm_arb)
         rho_half = common.aizenman_molchanov_rho(flint.arb("0.5"), b_test, dm_arb)
         rho_pert = common.aizenman_molchanov_rho(s_opt + flint.arb("0.05"), b_test, dm_arb)
-        record("T34_AM_s_star_strictly_optimal", bool(rho_opt < rho_half and rho_opt < rho_pert))
+        record("T34_AM_s_star_minimizes_single_site_bound", bool(rho_opt < rho_half and rho_opt < rho_pert))
 
     passed = sum(1 for _, ok in results if ok)
     print(f"TAMPER SUITE OK | rejected={passed}/{len(results)}")

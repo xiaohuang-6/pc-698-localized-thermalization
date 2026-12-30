@@ -640,15 +640,20 @@
     "tau": 1e-06
   },
   "symbolic": {
+    "cut_barrier_gaps": [
+      "Global eigenmodes depend on all N masses, so disjoint-block blocking events are not strictly independent.",
+      "Disjoint single-particle heavy/light block spectra do not forbid cross-island 2<->2 frequency matches w_H1+w_L1=w_H2+w_L2 without also bounding global spatial overlap |A| across the barrier."
+    ],
+    "cut_barrier_status": "conjecture_only",
     "heavy_island_w_max": 2.1747941810042,
-    "heavy_light_island_disjoint_gap_sq": 1.0395010395010396,
+    "heavy_light_island_local_gap_sq": 1.0395010395010396,
     "light_island_w_min": 2.401922307076307,
     "linear_slope_factor": "2*A_0*f_0",
-    "max_cluster_over_N_limit": "0",
     "p_iso_taylor": "Omega**2*c_deg**2/2 - Omega*c_deg + 1",
-    "sympy_identities_verified": 4
+    "sympy_identities_verified": 4,
+    "toy_independent_block_max_cluster_over_N_limit": "0"
   },
-  "theorem": "T3_p4_asymptotics_percolation_and_chirikov",
+  "theorem": "T3_p4_asymptotics_chirikov_and_cut_barrier_conjecture",
   "verify_key_numbers": {
     "dm05_N96_S_max_1e2": 1.0,
     "dm05_N96_S_max_1e4": 0.6145833333333334,

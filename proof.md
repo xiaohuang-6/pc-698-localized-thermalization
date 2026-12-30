@@ -31,7 +31,7 @@ Following the clarified PC-698 protocol (per challenge `#6303` and Fu et al., `a
 
 ---
 
-## Theorem 1 — Spectral Enclosures, Kinematic Closures, Causal Cones, and Sharp Aizenman–Molchanov Threshold
+## Theorem 1 — Spectral Enclosures, Kinematic Closures, Causal Cones, and Best-$s$ Single-Site Aizenman–Molchanov Sufficient Bound
 
 **Proof (`scripts/prove_theorem_1.py`, `data/results_t1.json`):**
 
@@ -56,15 +56,15 @@ Following the clarified PC-698 protocol (per challenge `#6303` and Fu et al., `a
    $$
    Reaching a target frequency $\omega_* > \omega_{0.1}$ purely via $r \leftrightarrow r$ steps therefore requires at least $s_{\min}^{(2r)} = \lceil \log_r((\omega_* - \omega_{\min})/(\omega_{0.1} - \omega_{\min})) \rceil$ sequential lifting steps. (Note that `#5427`'s $4\omega_{18} - 3\omega_1 = \omega_{127}$ lies within the single-step $r=4$ cone.)
 
-4. **Sharp optimal Aizenman–Molchanov pinning threshold.** Following the Schur-complement fractional-moment argument (Aizenman–Molchanov 1993; `#5626`), for $G(E) = (K - EM)^{-1}$ with $E \in [b/(1+\delta m), (b+4)/(1-\delta m)]$ and $m_i \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Unif}[1-\delta m, 1+\delta m]$, the symmetric decreasing kernel $|u|^{-s}$ ($0 < s < 1$) attains $\sup_{a\in\mathbb{R}} \mathbb{E}|a - Em_i|^{-s}$ at $a = E$:
+4. **Best exponent $s$ within one single-site Aizenman–Molchanov sufficient estimate (not a sharp threshold).** Following the Schur-complement fractional-moment argument (Aizenman–Molchanov 1993; `#5626`), for $G(E) = (K - EM)^{-1}$ with $E \in [b/(1+\delta m), (b+4)/(1-\delta m)]$ and $m_i \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Unif}[1-\delta m, 1+\delta m]$, the symmetric decreasing kernel $|u|^{-s}$ ($0 < s < 1$) attains $\sup_{a\in\mathbb{R}} \mathbb{E}|a - Em_i|^{-s}$ at $a = E$:
    $$
    \rho(s; b, \delta m) = \frac{1}{\delta m}\int_0^{\delta m} (E_- u)^{-s}\,du = \frac{A^{-s}}{1-s}, \qquad A = \frac{b\,\delta m}{1+\delta m}.
    $$
-   Since $\partial_s^2 \ln\rho = (1-s)^{-2} > 0$, $\ln\rho$ is strictly convex on $(0,1)$ with unique minimizer $s^*(A) = 1 - 1/\ln A \in (0,1)$ iff $A > e$, yielding $\rho(s^*) = e\ln(A)/A$. Because $e\ln(A)/A < 1$ for all $A > e$ (with double root at $A = e$), infinite-line exponential localization is certified whenever
+   Since $\partial_s^2 \ln\rho = (1-s)^{-2} > 0$, $\ln\rho$ is strictly convex on $(0,1)$ with unique minimizer $s^*(A) = 1 - 1/\ln A \in (0,1)$ iff $A > e$, yielding $\rho(s^*) = e\ln(A)/A$. Because $e\ln(A)/A < 1$ for all $A > e$ (with double root at $A = e$), this particular single-site estimate certifies infinite-line exponential localization whenever
    $$
    b > b_{\mathrm{AM}}(\delta m) = \frac{e(1+\delta m)}{\delta m}.
    $$
-   This sharpens the naive $s=1/2$ threshold $b_{\mathrm{AM}}^{(1/2)}(\delta m) = 4(1+\delta m)/\delta m$ by the exact factor $4/e \approx 1.471518$. For $(b,\delta m) = (3, 0.5)$, $b < b_{\mathrm{AM}}(0.5) = 3e \approx 8.154845$, so localization there is assessed numerically via transfer-matrix Lyapunov exponents $\gamma(\omega) = 1/\xi(\omega)$ on $N_{\mathrm{tm}} = 20{,}000$ sites.
+   This improves upon the $s=1/2$ choice $b_{\mathrm{AM}}^{(1/2)}(\delta m) = 4(1+\delta m)/\delta m$ within the same sufficient estimate by the exact factor $4/e \approx 1.471518$. It is **not** a sharp or necessary localization threshold: standard one-dimensional spectral theory (e.g., Furstenberg / Kunz–Souillard / Ishii–Pastur; see also `arXiv:2308.11243v2`, Sec. 2.2) yields almost-sure exponential localization for **any** nonzero pinning $b > 0$ and any nondegenerate bounded i.i.d. mass disorder without requiring $b > b_{\mathrm{AM}}(\delta m)$. For $(b,\delta m) = (3, 0.5)$, where $b < b_{\mathrm{AM}}(0.5) = 3e \approx 8.154845$, localization lengths are estimated numerically via transfer-matrix Lyapunov exponents $\gamma(\omega) = 1/\xi(\omega)$ on $N_{\mathrm{tm}} = 20{,}000$ sites.
 
 **Certified numerical outputs (`data/results_t1.json`, 80-dps `python-flint 0.9.0` Arb):**
 
@@ -86,7 +86,7 @@ For the benchmark $(b, \delta m) = (3, 0.5)$: $\omega_{\min} = \sqrt{2} = 1.4142
 | 0.5 | 1.5195 | 1.6768 | 3.4621 | $(4, 3, 2)$ | 2.1488 | 4.53 | 0.2056 / 4.86 |
 | 0.6 | 1.4807 | 1.6311 | 3.7106 | $(4, 3, 2)$ | 2.0824 | 3.65 | 0.2907 / 3.44 |
 
-At $(b,\delta m) = (9, 0.5)$ (above $b_{\mathrm{AM}} = 8.154845$, unconditionally certified localized), transfer-matrix profiling yields $\min\gamma_{\mathrm{L}} = 0.7319$ ($\max\xi_{\mathrm{L}} = 1.37$, mean $\Gamma_{N=512} = 2.15$); in the mixed-looking finite-size regime $(b,\delta m) = (0.1, 0.05)$, $\min\gamma_{\mathrm{L}} = 0.0001$ ($\max\xi_{\mathrm{L}} = 13{,}760.62 \gg 512$). At $b=3, N=512$, the empirical ratio $\Gamma(\delta m=0.4)/\Gamma(\delta m=0.6) = 1.5420$ deviates by $31.5\%$ from the small-$b$ scaling $\delta m^{-2} \to 2.2500$ (`AUD-05`).
+At $(b,\delta m) = (9, 0.5)$ (above the sufficient single-site bound $b_{\mathrm{AM}} = 8.154845$), transfer-matrix profiling yields $\min\gamma_{\mathrm{L}} = 0.7319$ ($\max\xi_{\mathrm{L}} = 1.37$, mean $\Gamma_{N=512} = 2.15$); in the mixed-looking finite-size regime $(b,\delta m) = (0.1, 0.05)$, $\min\gamma_{\mathrm{L}} = 0.0001$ ($\max\xi_{\mathrm{L}} = 13{,}760.62 \gg 512$). At $b=3, N=512$, the empirical ratio $\Gamma(\delta m=0.4)/\Gamma(\delta m=0.6) = 1.5420$ deviates by $31.5\%$ from the small-$b$ scaling $\delta m^{-2} \to 2.2500$ (`AUD-05`).
 
 ---
 
@@ -128,13 +128,13 @@ Because the lowest tenth of harmonic modes localize on heavy-mass islands, initi
 
 ---
 
-## Theorem 3 — Linear Vanishing of $\langle p_4(\Omega)\rangle$ and 1D Cut-Barrier Non-Percolation
+## Theorem 3 — Linear Vanishing of $\langle p_4(\Omega)\rangle$ and Cut-Barrier Conjecture
 
 **Proof (`scripts/prove_theorem_3.py`, `data/results_t3.json`):**
 
-1. **Exact linear asymptotics.** For any bounded-density continuous mass law with exponentially localized eigenmodes and continuous detuning density $f_{k_1k_2k_3k_4}(\Delta)$ at $\Delta = 0$, integrating $|A_{k_1k_2k_3k_4}|$ over $|\Delta| < \Omega$ gives $\lim_{\Omega\downarrow 0} \mathbb{E}[p_4(k_1;\Omega)]/\Omega = 2\sum'_{k_2,k_3,k_4} \mathbb{E}[|A_{k_1k_2k_3k_4}| f_{k_1k_2k_3k_4}(0)] = c_4(b,\delta m) \in (0,\infty)$, independent of $N$ as $N\to\infty$. Under Poisson local degree $\lambda = c_{\mathrm{deg}}\Omega$, the isolated-mode fraction satisfies $f_{\mathrm{iso}}(\Omega) = e^{-c_{\mathrm{deg}}\Omega} = 1 - c_{\mathrm{deg}}\Omega + O(\Omega^2)$.
+1. **Linear asymptotics (under standing hypotheses).** Assuming a bounded-density continuous mass law, uniformly exponentially localized eigenmodes, and continuous detuning density $f_{k_1k_2k_3k_4}(\Delta)$ at $\Delta = 0$, integrating $|A_{k_1k_2k_3k_4}|$ over $|\Delta| < \Omega$ gives $\lim_{\Omega\downarrow 0} \mathbb{E}[p_4(k_1;\Omega)]/\Omega = 2\sum'_{k_2,k_3,k_4} \mathbb{E}[|A_{k_1k_2k_3k_4}| f_{k_1k_2k_3k_4}(0)] = c_4(b,\delta m) \in (0,\infty)$, independent of $N$ as $N\to\infty$. Under Poisson local degree $\lambda = c_{\mathrm{deg}}\Omega$, the isolated-mode fraction satisfies $f_{\mathrm{iso}}(\Omega) = e^{-c_{\mathrm{deg}}\Omega} = 1 - c_{\mathrm{deg}}\Omega + O(\Omega^2)$.
 
-2. **1D finite-range cut-barrier non-percolation.** For any fixed overlap cutoff $\tau > 0$ and window $\Omega > 0$, a truncated 4-wave graph has bounded spatial interaction range $R(\tau)$ on the 1D lattice. Disjoint blocks of length $L \ge R(\tau)$ independently host detuned configurations (e.g., light-mass vs. heavy-mass islands with disjoint local spectra: at $b=3$, $m\in[1.48,1.50]$ gives $\omega^2 \le 7/1.48 = 4.7297$ while $m\in[0.50,0.52]$ gives $\omega^2 \ge 3/0.52 = 5.7692$) that prevent any crossing bond with probability $q(\Omega,\tau) > 0$. Consequently $\mathbb{P}(|C_{\max}| \ge ML) \le (N/L)(1-q)^M$, so $|C_{\max}|/N = O(\ln(N/L)/N) \to 0$ almost surely as $N\to\infty$. Hence local size-collapse of $\langle p_4(\Omega)\rangle$ neither precludes finite-$N$ connectivity nor decides whether higher-order processes and dynamic broadening restore global thermalization as $g \to 0$.
+2. **Heuristic conjecture (truncated 1D cut-barrier non-percolation — *not* proved here).** In a *toy* 1D model where disjoint blocks of length $L$ independently block all crossing edges with probability $q > 0$, $\mathbb{P}(|C_{\max}| \ge ML) \le (N/L)(1-q)^M$, giving $|C_{\max}|/N = O(\ln(N/L)/N) \to 0$ as $N\to\infty$. Pure heavy-mass ($m\in[1.48,1.50]$, $\omega^2 \le 7/1.48 = 4.7297$) and pure light-mass ($m\in[0.50,0.52]$, $\omega^2 \ge 3/0.52 = 5.7692$) blocks have disjoint single-particle local spectra at $b=3$. However, we **downgrade** the extension to the true truncated 4-wave eigenmode graph to a **conjecture** because two steps are unproved: (i) exact finite-$N$ eigenmodes depend globally on *all* $N$ masses, so disjoint-block blocking events are not strictly independent; and (ii) disjoint single-particle local spectra do not exclude every crossing $2\leftrightarrow 2$ quadruple — in particular, cross-island combinations $\omega_{H_1} + \omega_{L_1} = \omega_{H_2} + \omega_{L_2}$ can match in frequency and must instead be excluded by rigorous spatial-overlap bounds across the barrier. Consequently, local size-collapse of $\langle p_4(\Omega)\rangle$ neither proves nor disproves rare global percolation or $g_c > 0$.
 
 **Certified numerical outputs (`data/results_t3.json` and `data/cpp_crosscheck.json`, 4 SymPy identities verified):**
 
@@ -145,25 +145,25 @@ Because the lowest tenth of harmonic modes localize on heavy-mass islands, initi
 
 ---
 
-## Theorem 4 — Finite-Order Bad-Cluster Leakage Bound and Super-Polynomial vs. Threshold Distinction
+## Theorem 4 — Fixed-Cutoff Bad-Cluster Decomposition and Super-Polynomial vs. Threshold Distinction
 
-**Proof (`scripts/prove_theorem_4.py`, `data/results_t4.json`):**
+**Analysis (`scripts/prove_theorem_4.py`, `data/results_t4.json`):**
 
-1. **Order-$R$ bad-cluster energy-leakage bound.** Fix cutoffs $\delta > 0$, $\tau > 0$, and let $\mathcal{B}(\delta,\tau)$ denote the union of modes participating in any 4-wave tuple with $|\Delta\omega| < \delta$ and $|A| > \tau$. Partitioning $\mathcal{B}(\delta,\tau)$ into connected clusters $C_\alpha$, every interaction leaving a cluster is non-resonant ($|\Delta\omega| \ge \delta$) or lies in the overlap tail ($|A| \le \tau$). Applying the canonical Lie transform $\chi_1^{(\delta,\tau)}$ and bootstrapping a uniform local-amplitude bound yields, for $\tau = g$,
+1. **Fixed-cutoff Lie-series decomposition (*$g^{-2}$ and $g^{-(R+1)}$ lower bounds withdrawn*).** At fixed cutoffs $\delta > 0$, $\tau > 0$, let $\mathcal{B}(\delta,\tau)$ denote the union of modes participating in any 4-wave tuple with $|\Delta\omega| < \delta$ and $|A| > \tau$. Partitioning $\mathcal{B}(\delta,\tau)$ into connected clusters $C_\alpha$, every interaction leaving a cluster is non-resonant ($|\Delta\omega| \ge \delta$) or lies in the overlap tail ($|A| \le \tau$). Formally applying $\chi_1^{(\delta,\tau)}$ (conditional on a uniform local-amplitude bound) yields the algebraic decomposition
    $$
-   f_{\mathrm{upper}}(t) \le f_{\mathrm{bad},B_{0.1}}(\delta) + \frac{C_{\mathrm{osc}}}{\delta}g + \left(C_{\mathrm{tail}} + \frac{C_{\mathrm{rem}}}{\delta}\right) g^2 t.
+   f_{\mathrm{upper}}(t) \le f_{\mathrm{bad},B_{0.1}}(\delta,\tau) + \frac{C_{\mathrm{osc}}}{\delta}g + \left(C_{\mathrm{tail}}\tau g + \frac{C_{\mathrm{rem}}}{\delta}g^2\right) t.
    $$
-   Choosing fixed $\delta = \delta_0(\eta)$ such that $f_{\mathrm{bad},B_{0.1}}(\delta_0) \le \eta/4$ gives $T_\eta(g) \ge c_1(\eta) g^{-2}$ (and iterating to order $R$ gives $T_\eta^{(R)}(g) \ge c_R(\eta) g^{-(R+1)}$ deterministically).
+   **Explicit withdrawal:** We **withdraw** the earlier claimed lower bounds $T_\eta(g) \ge c_1(\eta)g^{-2}$ and $T_\eta^{(R)}(g) \ge c_R(\eta)g^{-(R+1)}$. For exponentially localized modes, the number of candidate triples with $|A| > \tau$ within range $R(\tau) \sim \xi\ln(1/\tau)$ grows as $\sim (\ln(1/\tau))^3 \to \infty$ as $\tau \to 0$; we do **not** prove that $f_{\mathrm{bad},B_{0.1}}(\delta,\tau=g)$ stays below $\eta/4$ uniformly as $g \to 0$, nor do we prove non-percolation across coupled higher orders $R$.
 
 2. **Relation to De Roeck–Huveneers–Prośniak (2025) and super-polynomial envelopes.** In equilibrium (Gibbs measure on the random-frequency Klein–Gordon chain), Theorem 1 of `arXiv:2308.11243v2` proves unconditionally that $\limsup_{L\to\infty} |\Lambda_L|^{-1}\sum_k C_k(t) \le C_n(\lambda^{c_n} + (\lambda^n t)^2)$ a.s. for every $n \in \mathbb{N}^*$. Even if an analogous all-order bound extends to the non-Gibbs PC-698 random-phase ensemble, optimizing $R$ under Gevrey/factorial growth $c_R = (R/A)^{-\alpha R}$ gives $R^* = e^{-1}(A/g)^{1/\alpha}$ and stretched-exponential lower bound $T(g) \ge \exp(\alpha e^{-1}(A/g)^{1/\alpha})$ (evaluated in 80-dps Arb). Every such super-polynomial law generates marching effective exponents $m = 2, 4, 6, 8, \dots$ as $g \to 0$ yet stays **finite** for every $g > 0$. Observing $g^{-2}\to g^{-4}\to g^{-6}$ therefore does **not** prove a positive threshold $g_c > 0$.
 
-**Certified numerical outputs (`data/results_t4.json`, 5 SymPy identities, 80-dps Arb):**
+**Numerical outputs (`data/results_t4.json`, 5 SymPy identities, 80-dps Arb):**
 
-- **Order-$R=1$ bad-cluster ensemble ($N=64, b=3, \delta m=0.5, \tau=10^{-4}$, 8 realizations):**
+- **Order-$R=1$ bad-cluster ensemble at *fixed* $\tau = 10^{-4}$ ($N=64, b=3, \delta m=0.5$, 8 realizations — empirical mode counts only, *not* a uniform bound as $\tau = g \to 0$):**
 
-| $\delta$ | Bad-mode frac (mean $\pm$ std) | Mean cross-band leaked-energy bound | Max cluster / $N$ | Mean cluster size |
+| $\delta$ | Bad-mode frac (mean $\pm$ std) | Low-10% mode fraction in cross-band bad clusters (fixed $\tau=10^{-4}$) | Max cluster / $N$ | Mean cluster size |
 |---:|:---:|---:|---:|---:|
-| `1e-5` | `0.0215 ± 0.0390` | `0.0417` ($\le 5\%$) | `0.0156` | `0.94` |
+| `1e-5` | `0.0215 ± 0.0390` | `0.0417` | `0.0156` | `0.94` |
 | `3e-5` | `0.0293 ± 0.0402` | `0.0625` | `0.0234` | `1.44` |
 | `1e-4` | `0.0977 ± 0.0545` | `0.1250` | `0.0684` | `4.15` |
 | `3e-4` | `0.2969 ± 0.1686` | `0.3750` | `0.2012` | `10.95` |
@@ -204,15 +204,16 @@ Because the lowest tenth of harmonic modes localize on heavy-mass islands, initi
 | `AUD-04` | `arXiv:2603.23347v2` Eq. (30) | exact `1.0` | No | Rescaling $H/\varepsilon = H_0 + \frac{g}{4}\sum \tilde x_j^4$, $g=\beta\varepsilon$, verified in SymPy. |
 | `AUD-05` | `arXiv:2404.15147v1` Fig. 1(b) | `1.5420` vs `2.2500` (`31.5%`) | Yes | At large pinning $b=3$, $N=512$, $\Gamma(0.4)/\Gamma(0.6)$ departs from small-$b$ scaling $\delta m^{-2}$. |
 | `AUD-06` | GitHub `#6303` | `1.8000` (exact when $10\mid N$) | No | Exact $D_N(0) = 2(1-\lfloor 0.1N\rfloor/N)$ gives `1.800995` at $N=201$ and `1.804688` at $N=256$. |
-| `AUD-07` | `arXiv:2603.23347v2` Fig. 7(c) | `N96/N64 = 0.433` at `1e-3` | Yes | Linear local collapse confirmed without $N$-growth (unlike extended $2.8\times$ jump); single-realization variance flagged; does not prove $g_c>0$. |
+| `AUD-07` | `arXiv:2603.23347v2` Fig. 7(c) | `N96/N64 = 0.433` at `1e-3` | Yes | Linear local collapse confirmed without $N$-growth (unlike extended $2.8\times$ jump); single-realization variance flagged; does not prove or disprove $g_c>0$ (cut-barrier picture is a conjecture only). |
 | `AUD-08` | `arXiv:2608.03180v1` Sec. III | `0.193147` / `0.090863` vs `0.191` / `0.091` | No | Exact continuum values match within `1.12%` / `0.15%` (finite-$N$ normalization). |
 | `AUD-09` | PC-698 card vs 2024–2026 arXiv | `3` newer/unpinned refs vs `1` card ref | Yes | Card omits version pin on `2603.23347v2` (Aug 2026) and omits `2608.03180v1` (Aug 2026) and `2502.02344v1` (Feb 2025). |
-| `AUD-10` | `#5626` ($s=1/2$) vs T1 ($s^*$) | `8.1548` vs `12.0000` | Yes | Exact $4/e = 1.471518$ reduction of the sufficient Aizenman–Molchanov pinning threshold. |
+| `AUD-10` | `#5626` ($s=1/2$) vs T1 ($s^*$) | `8.1548` vs `12.0000` | Yes | Best-$s$ choice within one single-site fractional-moment sufficient estimate lowers $b_{\mathrm{AM}}$ by exact factor $4/e = 1.471518$ (not a sharp threshold; 1D theory localizes for any nonzero mass disorder). |
 
 ---
 
 ## Open Questions and Limitations
 
 - The central question of `PC-698` — whether $T_\eta(g)$ is finite for every sufficiently small $g > 0$ or diverges at a positive threshold $g_c > 0$ for typical random-phase lowest-10% preparations in the $N\to\infty, t\to\infty$ limit — remains **open**.
-- Theorem 4 is conditional on a uniform local-amplitude bound in the non-Gibbs ensemble; removing that assumption for $N \to \infty$ requires controlling rare large-amplitude fluctuations outside equilibrium.
+- Theorem 3 (Part 2, truncated 1D cut-barrier non-percolation) is a heuristic conjecture only, not a proved theorem.
+- Theorem 4 withdraws the $g^{-2}$ and $g^{-(R+1)}$ lower bounds because $f_{\mathrm{bad}}(\delta,\tau=g)$ is not proved bounded below $\eta/4$ uniformly as $g \to 0$; outside Gibbs equilibrium, uniform local-amplitude control also remains unproved.
 - Direct symplectic MD covers moderate chain sizes ($N = 64, 128$) and finite times ($t_{\max} \le 1.5\times 10^5$); it resolves the strong-to-moderate crossover and checks the $O(g^2)$/$O(g)$ short-time scaling and energy conservation, not the asymptotic $g \to 0$ limit.

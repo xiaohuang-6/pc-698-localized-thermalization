@@ -71,7 +71,7 @@
       "arithmetic_agrees_within_1pct": false,
       "claim": "<p_4(Omega)> vanishes smoothly with Omega and is independent of N in localized chains",
       "computed_value": 0.4330695644381789,
-      "flag_reason": "Independent N=64,96 scan confirms linear law (max/min of <p_4>/Omega over [1e-4,1e-2] = 2.345) and size collapse (<p_4(N=96)>/<p_4(N=64)> = 0.433 at Omega=1e-3); Theorem 3 shows this local collapse does not preclude rare global percolation or prove g_c > 0.",
+      "flag_reason": "Independent N=64,96 scan confirms linear law (max/min of <p_4>/Omega over [1e-4,1e-2] = 2.345) and size collapse (<p_4(N=96)>/<p_4(N=64)> = 0.433 at Omega=1e-3); Theorem 3 (Part 1) shows local size-collapse neither proves nor disproves rare global percolation or g_c > 0; the truncated 1D cut-barrier picture is stated only as a heuristic conjecture.",
       "flagged": true,
       "id": "AUD-07",
       "printed_value": 1.0,
@@ -102,14 +102,14 @@
     },
     {
       "arithmetic_agrees_within_1pct": true,
-      "claim": "s=1/2 fractional-moment bound gives b_AM(1/2) = 4(1+dm)/dm vs optimal e(1+dm)/dm",
+      "claim": "s=1/2 fractional-moment bound gives b_AM(1/2) = 4(1+dm)/dm vs best-s e(1+dm)/dm (sufficient, not sharp)",
       "computed_value": 8.154845485377136,
-      "flag_reason": "Optimizing s in (0, 1) reduces the sufficient pinning threshold by exact factor 4/e = 1.471518 (at dm=0.5: from 12.0000 down to 8.1548).",
+      "flag_reason": "Choosing the best s in (0, 1) within this single-site fractional-moment sufficient estimate lowers the sufficient pinning condition by exact factor 4/e = 1.471518 (at dm=0.5: from 12.0000 to 8.1548). Not a sharp or necessary threshold: standard 1D theory gives a.s. localization for any nonzero bounded i.i.d. mass disorder without requiring b > b_AM.",
       "flagged": true,
       "id": "AUD-10",
       "printed_value": 12.0,
       "relative_discrepancy": 0.0,
-      "source": "PC-698 #5626 (localization verification, s=1/2) vs Theorem 1 (optimal s*)"
+      "source": "PC-698 #5626 (localization verification, s=1/2) vs Theorem 1 (best s* for one sufficient estimate)"
     }
   ],
   "manual_reading_only": [

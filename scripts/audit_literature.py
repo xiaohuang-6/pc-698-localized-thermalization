@@ -162,7 +162,7 @@ def main() -> None:
         "flag_reason": (
             f"Independent N=64,96 scan confirms linear law (max/min of <p_4>/Omega over [1e-4,1e-2] = {sl_ratio:.3f}) "
             f"and size collapse (<p_4(N=96)>/<p_4(N=64)> = {size_ratio:.3f} at Omega=1e-3); "
-            "Theorem 3 shows this local collapse does not preclude rare global percolation or prove g_c > 0."
+            "Theorem 3 (Part 1) shows local size-collapse neither proves nor disproves rare global percolation or g_c > 0; the truncated 1D cut-barrier picture is stated only as a heuristic conjecture."
         ),
     })
 
@@ -217,7 +217,7 @@ def main() -> None:
         ),
     })
 
-    # AUD-10: Aizenman-Molchanov sharp pinning improvement vs s=1/2 (relevant to #5626)
+    # AUD-10: Best-s exponent improvement within single-site fractional-moment sufficient estimate vs s=1/2 (#5626)
     b_am = t1["verify_key_numbers"]["b_AM_dm05"]
     b_half = t1["verify_key_numbers"]["b_AM_s_half_dm05"]
     imp_ratio = b_half / b_am
@@ -225,16 +225,17 @@ def main() -> None:
     err_10 = abs(imp_ratio - exact_ratio) / exact_ratio
     checks.append({
         "id": "AUD-10",
-        "source": "PC-698 #5626 (localization verification, s=1/2) vs Theorem 1 (optimal s*)",
-        "claim": "s=1/2 fractional-moment bound gives b_AM(1/2) = 4(1+dm)/dm vs optimal e(1+dm)/dm",
+        "source": "PC-698 #5626 (localization verification, s=1/2) vs Theorem 1 (best s* for one sufficient estimate)",
+        "claim": "s=1/2 fractional-moment bound gives b_AM(1/2) = 4(1+dm)/dm vs best-s e(1+dm)/dm (sufficient, not sharp)",
         "printed_value": b_half,
         "computed_value": b_am,
         "relative_discrepancy": err_10,
         "arithmetic_agrees_within_1pct": bool(err_10 < 1e-12),
         "flagged": bool(imp_ratio > 1.01),
         "flag_reason": (
-            f"Optimizing s in (0, 1) reduces the sufficient pinning threshold by exact factor 4/e = {exact_ratio:.6f} "
-            f"(at dm=0.5: from {b_half:.4f} down to {b_am:.4f})."
+            f"Choosing the best s in (0, 1) within this single-site fractional-moment sufficient estimate lowers "
+            f"the sufficient pinning condition by exact factor 4/e = {exact_ratio:.6f} (at dm=0.5: from {b_half:.4f} to {b_am:.4f}). "
+            "Not a sharp or necessary threshold: standard 1D theory gives a.s. localization for any nonzero bounded i.i.d. mass disorder without requiring b > b_AM."
         ),
     })
 

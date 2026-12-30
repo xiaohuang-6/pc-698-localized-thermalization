@@ -1,7 +1,6 @@
-"""Theorem 3: Exact linear vanishing asymptotics of local 4-wave connectivity <p_4(Omega)>,
-fixed-window vs physical Chirikov criterion, exact 1D finite-range cut-barrier non-percolation
-lemma for truncated resonance graphs, and finite-N giant-component / band-escape scaling
-for the exact PC-698 lowest-10% preparation (plus exact 6-wave local connectivity comparison).
+"""Theorem 3: Linear vanishing asymptotics of local 4-wave connectivity <p_4(Omega)>,
+fixed-window vs physical Chirikov criterion, finite-N giant-component / band-escape scaling,
+and a heuristic conjecture (NOT a proved theorem) on truncated 1D cut-barrier non-percolation.
 """
 
 from __future__ import annotations
@@ -57,18 +56,18 @@ def symbolic_asymptotics() -> dict:
     series_iso = sp.series(p_iso, om, 0, 3).removeO()
     assert sp.simplify(series_iso - (1 - c_deg * om + c_deg**2 * om**2 / 2)) == 0
 
-    # 3. 1D barrier non-percolation: if independent disjoint blocks of length L fail to contain any active edge
-    #    with probability q > 0, then P(max cluster length >= M*L) <= (N/L) * (1 - q)^M.
-    #    Setting RHS = 1 gives characteristic max cluster size M*L ~ L * ln(N/L) / (-ln(1 - q)).
-    #    Verify that M*L / N -> 0 as N -> inf!
+    # 3. Toy independent-block model (motivational for the heuristic conjecture ONLY):
+    #    IF independent disjoint blocks of length L failed to contain any active edge with probability q > 0,
+    #    then P(max cluster length >= M*L) <= (N/L)*(1-q)^M, giving M*L/N -> 0 as N -> inf.
+    #    NOTE: Exact eigenmodes depend globally on all masses, so this independence does NOT hold strictly!
     L_blk, eps_val = sp.symbols("L epsilon", positive=True)
     char_frac = (L_blk * sp.log(N / L_blk) / (-sp.log(1 - eps_val))) / N
     assert sp.limit(char_frac, N, sp.oo) == 0
 
-    # 4. Compare 2<->2 barrier frequency detuning for a pure heavy-mass block vs pure light-mass block:
-    #    If all masses in a block lie in [m_hi - eta, m_hi] -> omega in [sqrt(b/m_hi), sqrt((b+4)/(m_hi-eta))].
-    #    Exact gap between a light-mass island (m in [0.5, 0.52]) and a heavy-mass island (m in [1.48, 1.50]) at b=3:
-    #    heavy max < sqrt(7/1.48) = 2.175, light min > sqrt(3/0.52) = 2.402 -> strictly disjoint spectra!
+    # 4. Single-particle local-spectrum separation between a pure heavy block (m in [1.48, 1.50])
+    #    and a pure light block (m in [0.50, 0.52]) at b=3.
+    #    NOTE: Disjoint single-particle spectra do NOT rule out every 2<->2 cross-island match
+    #    (e.g. w_H1 + w_L1 = w_H2 + w_L2); excluding those requires spatial overlap bounds across the barrier.
     b_val = sp.Integer(3)
     w_heavy_max = sp.sqrt((b_val + 4) / sp.Rational(148, 100))
     w_light_min = sp.sqrt(b_val / sp.Rational(52, 100))
@@ -77,10 +76,15 @@ def symbolic_asymptotics() -> dict:
     return {
         "linear_slope_factor": str(val),
         "p_iso_taylor": str(series_iso),
-        "max_cluster_over_N_limit": "0",
-        "heavy_light_island_disjoint_gap_sq": float(sp.N(w_light_min**2 - w_heavy_max**2)),
+        "toy_independent_block_max_cluster_over_N_limit": "0",
+        "heavy_light_island_local_gap_sq": float(sp.N(w_light_min**2 - w_heavy_max**2)),
         "heavy_island_w_max": float(sp.N(w_heavy_max)),
         "light_island_w_min": float(sp.N(w_light_min)),
+        "cut_barrier_status": "conjecture_only",
+        "cut_barrier_gaps": [
+            "Global eigenmodes depend on all N masses, so disjoint-block blocking events are not strictly independent.",
+            "Disjoint single-particle heavy/light block spectra do not forbid cross-island 2<->2 frequency matches w_H1+w_L1=w_H2+w_L2 without also bounding global spatial overlap |A| across the barrier.",
+        ],
         "sympy_identities_verified": 4,
     }
 
@@ -263,7 +267,7 @@ def main() -> None:
     r32 = analyze_4wave_network_small(32, 3.0, 0.5, 303205, [1e-3, 1e-2], [1e-2, 1e-1])
 
     out = {
-        "theorem": "T3_p4_asymptotics_percolation_and_chirikov",
+        "theorem": "T3_p4_asymptotics_chirikov_and_cut_barrier_conjecture",
         "symbolic": sym,
         "exact_python_scans": runs,
         "n32_crosscheck": r32,
