@@ -415,31 +415,26 @@ void run_crosscheck(const std::string& out_path) {
                 v[static_cast<size_t>(j * n + k)] = u[static_cast<size_t>(j * n + k)] * isqm / std::sqrt(om[static_cast<size_t>(k)]);
             }
         }
-        // Only keep pairs with significant spatial amplitude sum_j |v_a v_b|^2 (fast screen for tau=1e-5).
-        const double tau_l = 1e-5;
+        // Exact unscreened scan matching prove_theorem_3.py cutoff tau = 1e-6 across all sizes.
+        const double tau_l = 1e-6;
         struct LP { int a, b; double s; int slot; };
         std::vector<LP> lps;
         std::vector<double> Pbuf;
-        std::vector<double> tmp(static_cast<size_t>(n));
+        lps.reserve(static_cast<size_t>(n * (n + 1) / 2));
+        Pbuf.reserve(static_cast<size_t>(n * (n + 1) / 2) * static_cast<size_t>(n));
         int slot_cnt = 0;
         for (int a = 0; a < n; ++a) {
             for (int b = a; b < n; ++b) {
-                double n2 = 0.0;
+                lps.push_back(LP{a, b, om[static_cast<size_t>(a)] + om[static_cast<size_t>(b)], slot_cnt++});
                 for (int j = 0; j < n; ++j) {
-                    double pv = v[static_cast<size_t>(j * n + a)] * v[static_cast<size_t>(j * n + b)];
-                    tmp[static_cast<size_t>(j)] = pv;
-                    n2 += pv * pv;
-                }
-                if (0.25 * n2 > tau_l * tau_l * 1e-4) { // conservative Cauchy-Schwarz prefilter
-                    lps.push_back(LP{a, b, om[static_cast<size_t>(a)] + om[static_cast<size_t>(b)], slot_cnt++});
-                    Pbuf.insert(Pbuf.end(), tmp.begin(), tmp.end());
+                    Pbuf.push_back(v[static_cast<size_t>(j * n + a)] * v[static_cast<size_t>(j * n + b)]);
                 }
             }
         }
         std::sort(lps.begin(), lps.end(), [](const LP& x, const LP& y) { return x.s < y.s; });
         const double oms[4] = {1e-4, 3e-4, 1e-3, 3e-3};
         std::ostringstream oss;
-        oss << std::setprecision(15) << "{\"N\":" << n << ",\"delta_m\":" << dm << ",\"oms\":[";
+        oss << std::setprecision(15) << "{\"N\":" << n << ",\"delta_m\":" << dm << ",\"tau\":" << tau_l << ",\"oms\":[";
         for (int oi = 0; oi < 4; ++oi) {
             double Om_c = oms[oi];
             std::vector<double> p4c(static_cast<size_t>(n), 0.0);
