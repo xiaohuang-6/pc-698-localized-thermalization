@@ -1,0 +1,66 @@
+{
+  "integrator": "Yoshida4_symplectic",
+  "dt_convergence": {
+    "N": 32, "b": 3.0, "delta_m": 0.5, "g": 0.5, "t_end": 200.0,
+    "dt": 0.05, "half_dt": 0.025,
+    "max_rel_dH_dt": 9.19758549327e-06,
+    "max_rel_dH_half_dt": 5.70905631655e-07
+  },
+  "short_time_scaling": [
+    {"g": 0.001, "f_upper_mean": 5.47793716494e-07, "dE_low10_rms": 0.00145141662085},
+    {"g": 0.003, "f_upper_mean": 4.91052012387e-06, "dE_low10_rms": 0.00435285717519},
+    {"g": 0.01, "f_upper_mean": 5.38228461461e-05, "dE_low10_rms": 0.0145233517957},
+    {"g": 0.03, "f_upper_mean": 0.00046801977361, "dE_low10_rms": 0.0445352896115},
+    {"g": 0.1, "f_upper_mean": 0.00502729822049, "dE_low10_rms": 0.171120040373}
+  ],
+  "sweeps": [
+    {
+      "b": 3, "delta_m": 0, "N": 64, "dt": 0.05, "t_max": 80000, "n_trials": 4, "mass_seed": 600064,
+      "points": [
+        {"g": 1.5, "max_rel_dH": 1.59789987907e-05, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 1, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": 32, "T_fu05_log_sem": 0, "final_s_norm": 1.70603147577, "final_D_N": 1.41585870971, "final_f_upper": 0.214497950051},
+        {"g": 1, "max_rel_dH": 1.23248431696e-05, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 3, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": 65.634960544, "T_fu05_log_sem": 0.359186293157, "final_s_norm": 1.55968990741, "final_D_N": 1.3736373861, "final_f_upper": 0.238216128212},
+        {"g": 0.7, "max_rel_dH": 6.72521278918e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 2, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": 54.5527267879, "T_fu05_log_sem": 0.821113867629, "final_s_norm": 1.93544574132, "final_D_N": 1.49181256052, "final_f_upper": 0.169926404795},
+        {"g": 0.5, "max_rel_dH": 4.1934911241e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.87536254521, "final_D_N": 1.54928055867, "final_f_upper": 0.167197317923},
+        {"g": 0.35, "max_rel_dH": 3.85546488672e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.77019766039, "final_D_N": 1.53509629644, "final_f_upper": 0.207581870422},
+        {"g": 0.25, "max_rel_dH": 3.04563448207e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 2.02527425075, "final_D_N": 1.63009147198, "final_f_upper": 0.132718355091},
+        {"g": 0.18, "max_rel_dH": 4.25856084721e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 2.07875982724, "final_D_N": 1.65933166176, "final_f_upper": 0.120747580744}
+      ]
+    },
+    {
+      "b": 3, "delta_m": 0.5, "N": 64, "dt": 0.05, "t_max": 150000, "n_trials": 4, "mass_seed": 650064,
+      "points": [
+        {"g": 2, "max_rel_dH": 3.73819423841e-05, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 1, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": 24, "T_fu05_log_sem": 0, "final_s_norm": 1.03771102935, "final_D_N": 1.152344506, "final_f_upper": 0.426445140611},
+        {"g": 1.3, "max_rel_dH": 1.1518680667e-05, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.37283134958, "final_D_N": 1.33072803123, "final_f_upper": 0.325863475344},
+        {"g": 0.9, "max_rel_dH": 1.49111435757e-05, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.41062707801, "final_D_N": 1.33401273262, "final_f_upper": 0.303109705666},
+        {"g": 0.6, "max_rel_dH": 7.34231425357e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.79979111068, "final_D_N": 1.48977832117, "final_f_upper": 0.202362671114},
+        {"g": 0.4, "max_rel_dH": 4.53416854551e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.96384785018, "final_D_N": 1.53953538054, "final_f_upper": 0.15212548749},
+        {"g": 0.28, "max_rel_dH": 3.76164261499e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 2.08044430289, "final_D_N": 1.57901652594, "final_f_upper": 0.124538549777},
+        {"g": 0.2, "max_rel_dH": 2.51796667843e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 2.12637753595, "final_D_N": 1.5956973812, "final_f_upper": 0.117758663415},
+        {"g": 0.14, "max_rel_dH": 2.7251162818e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 2.19125010972, "final_D_N": 1.66199012285, "final_f_upper": 0.0824358663653}
+      ]
+    },
+    {
+      "b": 3, "delta_m": 0.5, "N": 128, "dt": 0.05, "t_max": 80000, "n_trials": 3, "mass_seed": 650128,
+      "points": [
+        {"g": 2, "max_rel_dH": 3.59070779663e-05, "n_trials": 3, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 2, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": 6161.15833265, "T_fu05_log_sem": 1.11814200659, "final_s_norm": 0.840397213301, "final_D_N": 1.04989032445, "final_f_upper": 0.500472677226},
+        {"g": 1.3, "max_rel_dH": 1.34284644193e-05, "n_trials": 3, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.1437480271, "final_D_N": 1.19798717172, "final_f_upper": 0.397068039784},
+        {"g": 0.9, "max_rel_dH": 1.16344229365e-05, "n_trials": 3, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.36526814293, "final_D_N": 1.30222453857, "final_f_upper": 0.333697780409},
+        {"g": 0.6, "max_rel_dH": 4.10231334818e-06, "n_trials": 3, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.68243434915, "final_D_N": 1.43462620287, "final_f_upper": 0.250727496482},
+        {"g": 0.4, "max_rel_dH": 4.49058615156e-06, "n_trials": 3, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.90627599107, "final_D_N": 1.52091909909, "final_f_upper": 0.161506814085},
+        {"g": 0.28, "max_rel_dH": 3.15079379145e-06, "n_trials": 3, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 2.01218392742, "final_D_N": 1.56386396881, "final_f_upper": 0.148134029846}
+      ]
+    },
+    {
+      "b": 3, "delta_m": 0.6, "N": 64, "dt": 0.05, "t_max": 150000, "n_trials": 4, "mass_seed": 660064,
+      "points": [
+        {"g": 2, "max_rel_dH": 4.93072628758e-05, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 1, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": 28, "T_fu05_log_sem": 0, "final_s_norm": 0.9904676661, "final_D_N": 1.11157388517, "final_f_upper": 0.436577544093},
+        {"g": 1.3, "max_rel_dH": 1.72368326869e-05, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.38734299302, "final_D_N": 1.2912774534, "final_f_upper": 0.304053479278},
+        {"g": 0.9, "max_rel_dH": 9.0850595077e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.5609278774, "final_D_N": 1.34808006352, "final_f_upper": 0.258543946587},
+        {"g": 0.6, "max_rel_dH": 6.96325967623e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.79932292336, "final_D_N": 1.46991853988, "final_f_upper": 0.180758759049},
+        {"g": 0.4, "max_rel_dH": 7.06183994924e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 1.9850263018, "final_D_N": 1.54833589369, "final_f_upper": 0.140735512562},
+        {"g": 0.28, "max_rel_dH": 3.61376705707e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 2.0694925032, "final_D_N": 1.5498568509, "final_f_upper": 0.137381753099},
+        {"g": 0.2, "max_rel_dH": 2.96662557738e-06, "n_trials": 4, "n_reached_s05": 0, "n_reached_s01": 0, "n_reached_D08": 0, "n_reached_fu05": 0, "T_s05": null, "T_s05_log_sem": 0, "T_s01": null, "T_s01_log_sem": 0, "T_D08": null, "T_D08_log_sem": 0, "T_fu05": null, "T_fu05_log_sem": 0, "final_s_norm": 2.1083792239, "final_D_N": 1.53880505754, "final_f_upper": 0.142555688937}
+      ]
+    }
+  ]
+}

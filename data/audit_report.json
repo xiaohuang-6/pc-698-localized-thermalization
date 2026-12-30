@@ -1,0 +1,175 @@
+{
+  "audit_version": "pc698-dynamic-audit-v1",
+  "checked_by_calculation": [
+    {
+      "arithmetic_agrees_within_1pct": true,
+      "claim": "Omega_c ~ dm^5.1 and gamma ~ g^1.3 imply g_c ~ dm^3.9",
+      "computed_value": 3.923076923076923,
+      "flag_reason": "Arithmetic 5.1/1.3 = 3.9231 rounds cleanly to 3.9 (0.59% diff), but the empirical broadening exponent 1.3 sits between the exact O(g^1) Hartree-Fock/beat shift (Theorem 2) and the O(g^2) weak-wave-turbulence Lorentzian linewidth.",
+      "flagged": true,
+      "id": "AUD-01",
+      "printed_value": 3.9,
+      "relative_discrepancy": 0.0059171597633135885,
+      "source": "arXiv:2404.15147v1 (p. 4)"
+    },
+    {
+      "arithmetic_agrees_within_1pct": false,
+      "claim": "Four-wave kinetic equation retains 0<->4, 3<->1, 2<->2, 1<->3 delta-functions",
+      "computed_value": 0.5009833003453438,
+      "flag_reason": "For b=3, dm=0.5, 3*omega_min - omega_max >= 0.500983 > 0 (and 5*omega_min - omega_max >= 3.329410 > 0): the 0<->4, 3<->1, and 1<->3 delta-functions in Eq. (31) have identically empty support for all N and all mass realizations; only 2<->2 survives at four-wave order.",
+      "flagged": true,
+      "id": "AUD-02",
+      "printed_value": 0.0,
+      "relative_discrepancy": 0.13389341902768168,
+      "source": "arXiv:2603.23347v2 (p. 14, Eq. (31))"
+    },
+    {
+      "arithmetic_agrees_within_1pct": false,
+      "claim": "Kinetic equation writes -2*g^2*pi sum_{k2,k3,k4} A^2 (1*C_04 + 9*C_31 + 9*C_22 + 1*C_13)",
+      "computed_value": 3.0,
+      "flag_reason": "Direct SymPy expansion and 50,000-pair antithetic RK4 Dyson check (Theorem 2) yield -12*pi*g^2 * sum_{ordered k2,k3,k4} A^2 (1*C_04 + 3*C_31 + 3*C_22 + 1*C_13) for distinct modes (2<->2 and 3<->1 carry 3x, not 9x, the weight of 0<->4 and 1<->3; overall prefactor is 12*pi vs 2*pi). Does not alter the g^{-2} scaling exponent.",
+      "flagged": true,
+      "id": "AUD-03",
+      "printed_value": 9.0,
+      "relative_discrepancy": 2.0,
+      "source": "arXiv:2603.23347v2 (p. 14, Eqs. (31)-(32))"
+    },
+    {
+      "arithmetic_agrees_within_1pct": true,
+      "claim": "x_j = x~_j eps^{1/2}, p_j = p~_j eps^{1/2} gives H/eps = H_0 + (g/4) sum x~_j^4 with g = beta*eps",
+      "computed_value": 1.0,
+      "flag_reason": "Exact symbolic identity verified in SymPy (Theorem 2).",
+      "flagged": false,
+      "id": "AUD-04",
+      "printed_value": 1.0,
+      "relative_discrepancy": 0.0,
+      "source": "arXiv:2603.23347v2 (p. 13, Eq. (30))"
+    },
+    {
+      "arithmetic_agrees_within_1pct": false,
+      "claim": "Gamma_c ~ dm^{-2} b^{-0.76} (accurate for smaller b; tested at b=3, dm=0.4 vs 0.6)",
+      "computed_value": 1.5420195651179438,
+      "flag_reason": "At b=3 (large pinning, N=512), empirical Gamma(dm=0.4)/Gamma(dm=0.6) = 1.5420 vs dm^-2 prediction 2.2500 (31.5% difference), consistent with the source caveat that dm^-2 is most accurate at small b.",
+      "flagged": true,
+      "id": "AUD-05",
+      "printed_value": 2.2499999999999996,
+      "relative_discrepancy": 0.31465797105869153,
+      "source": "arXiv:2404.15147v1 (p. 2, Fig. 1(b))"
+    },
+    {
+      "arithmetic_agrees_within_1pct": true,
+      "claim": "Initial mode-energy imbalance D_N(0) = 1.8 for lowest-tenth excitation",
+      "computed_value": 1.8,
+      "flag_reason": "Exact formula is D_N(0) = 2(1 - floor(0.1N)/N): equals 1.8 identically when 10 | N, and gives 1.800995 at N=201 (k=20) and 1.804688 at N=256 (k=25).",
+      "flagged": false,
+      "id": "AUD-06",
+      "printed_value": 1.8,
+      "relative_discrepancy": 0.0,
+      "source": "GitHub #6303 (PC-698 partly upheld challenge)"
+    },
+    {
+      "arithmetic_agrees_within_1pct": false,
+      "claim": "<p_4(Omega)> vanishes smoothly with Omega and is independent of N in localized chains",
+      "computed_value": 0.4330695644381789,
+      "flag_reason": "Independent N=64,96 scan confirms linear law (max/min of <p_4>/Omega over [1e-4,1e-2] = 2.345) and size collapse (<p_4(N=96)>/<p_4(N=64)> = 0.433 at Omega=1e-3); Theorem 3 shows this local collapse does not preclude rare global percolation or prove g_c > 0.",
+      "flagged": true,
+      "id": "AUD-07",
+      "printed_value": 1.0,
+      "relative_discrepancy": 0.5669304355618211,
+      "source": "arXiv:2603.23347v2 (p. 15, Fig. 7(c))"
+    },
+    {
+      "arithmetic_agrees_within_1pct": true,
+      "claim": "Uniform [0, 0.006] initial energies give <s(0)>/(N-1) ~ 0.191 and pairwise plateau ~ 0.091",
+      "computed_value": 0.19314718055994531,
+      "flag_reason": "Exact continuum values: s_0 = ln(2) - 1/2 = 0.193147 (vs 0.191, 1.12% finite-N diff) and s_pair = 0.090863 (vs 0.091, 0.15% diff); matches closely modulo O(1/N) normalization.",
+      "flagged": false,
+      "id": "AUD-08",
+      "printed_value": 0.191,
+      "relative_discrepancy": 0.011241783036362883,
+      "source": "arXiv:2608.03180v1 (p. 3, Sec. III)"
+    },
+    {
+      "arithmetic_agrees_within_1pct": false,
+      "claim": "Card source list covers latest literature (2603.23347 posted; last checked 2026-11-30)",
+      "computed_value": 3.0,
+      "flag_reason": "Card cites arXiv:2603.23347 without pinning v2 (updated 2026-08-10) and omits arXiv:2608.03180v1 (2026-08-04, kinetic arrest of exact-resonance networks \u2014 relevant to #5427) and arXiv:2502.02344v1 (2025-02-04, sub-power-law wave-packet peak decay). Also note 2404.15147v1 (Apr 2024) claimed threshold violation, whereas 2603.23347v2 (Aug 2026) explicitly retreats to stating the data do not establish a nonzero threshold.",
+      "flagged": true,
+      "id": "AUD-09",
+      "printed_value": 1.0,
+      "relative_discrepancy": 0.6666666666666666,
+      "source": "PC-698 card vs arXiv (2024-2026)"
+    },
+    {
+      "arithmetic_agrees_within_1pct": true,
+      "claim": "s=1/2 fractional-moment bound gives b_AM(1/2) = 4(1+dm)/dm vs optimal e(1+dm)/dm",
+      "computed_value": 8.154845485377136,
+      "flag_reason": "Optimizing s in (0, 1) reduces the sufficient pinning threshold by exact factor 4/e = 1.471518 (at dm=0.5: from 12.0000 down to 8.1548).",
+      "flagged": true,
+      "id": "AUD-10",
+      "printed_value": 12.0,
+      "relative_discrepancy": 0.0,
+      "source": "PC-698 #5626 (localization verification, s=1/2) vs Theorem 1 (optimal s*)"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "inspected": "PDF pp. 8, 13-16 text + PNGs (Figs. 6, 7, 8; Eqs. (28)-(37))",
+      "source": "arXiv:2603.23347v2"
+    },
+    {
+      "id": "MAN-02",
+      "inspected": "PDF pp. 1-5 text + PNGs (Figs. 1, 3; Eq. (1)-(2))",
+      "source": "arXiv:2404.15147v1"
+    },
+    {
+      "id": "MAN-03",
+      "inspected": "PDF pp. 3, 5-8 text + PNG p. 3 (Model Eq. (2.1)-(2.5), Theorems 1-2)",
+      "source": "arXiv:2308.11243v2"
+    },
+    {
+      "id": "MAN-04",
+      "inspected": "PDF pp. 1-4 text (Model Eq. (2.1), Theorem 1, Lemma 1)",
+      "source": "arXiv:2502.02344v1"
+    },
+    {
+      "id": "MAN-05",
+      "inspected": "PDF pp. 1-4 text + PNG p. 3 (Eqs. (1)-(8), Figs. 1-3)",
+      "source": "arXiv:2608.03180v1"
+    },
+    {
+      "id": "MAN-06",
+      "inspected": "PDF p. 1 abstract & metadata (quasi-resonance vs exact resonance)",
+      "source": "arXiv:2507.05551v1"
+    },
+    {
+      "id": "MAN-07",
+      "inspected": "PDF p. 1 abstract & metadata (near- to far-from-integrable review)",
+      "source": "arXiv:2508.15566v1"
+    },
+    {
+      "id": "MAN-08",
+      "inspected": "PDF p. 1 abstract & metadata (weak nonlinearity & Anderson localization)",
+      "source": "arXiv:1903.09502v2"
+    },
+    {
+      "id": "MAN-09",
+      "inspected": "Issue JSON & RESULT.md (single 201-site 8-wave witness)",
+      "source": "GitHub #5427 (Beletsan)"
+    },
+    {
+      "id": "MAN-10",
+      "inspected": "Issue JSON & README.md (extensive periodic breathers)",
+      "source": "GitHub #5626 (Kuang)"
+    },
+    {
+      "id": "MAN-11",
+      "inspected": "Issue JSON & maintainer outcome comments (random-phase clarification)",
+      "source": "GitHub #6303 (Ma)"
+    }
+  ],
+  "n_checked_by_calculation": 10,
+  "n_flagged": 7,
+  "n_manual_reading_only": 11
+}

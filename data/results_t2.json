@@ -1,0 +1,187 @@
+{
+  "frequency_shifts_and_inhomogeneity": [
+    {
+      "N": 128,
+      "b": 3.0,
+      "corr_mass_ke_init": 0.0,
+      "delta_m": 0.0,
+      "dw_over_g_low10_max": 0.277445279444286,
+      "dw_over_g_low10_mean": 0.27607459696453135,
+      "dw_over_g_ratio_low10_to_upper90": 1.2446183214645166,
+      "dw_over_g_upper90_max": 0.27885698556356264,
+      "dw_over_g_upper90_mean": 0.22181466575205167,
+      "k10": 12,
+      "ke_eq_site_mean": 0.49999999999999983,
+      "ke_init_heavy_mean": 0.49999999999999983,
+      "ke_init_heavy_to_light_ratio": 1.0,
+      "ke_init_light_mean": 0.49999999999999983,
+      "ke_init_max_over_mean": 1.2529740137114669,
+      "rms_beat_over_g_low10_mean": 0.03324263867791647,
+      "rms_beat_over_g_upper90_mean": 0.002330053800030198
+    },
+    {
+      "N": 128,
+      "b": 3.0,
+      "corr_mass_ke_init": 0.711721655136491,
+      "delta_m": 0.4,
+      "dw_over_g_low10_max": 0.4458806474235759,
+      "dw_over_g_low10_mean": 0.37072173906757405,
+      "dw_over_g_ratio_low10_to_upper90": 2.4508995391801713,
+      "dw_over_g_upper90_max": 0.46910055159955794,
+      "dw_over_g_upper90_mean": 0.151259459288805,
+      "k10": 12,
+      "ke_eq_site_mean": 0.5,
+      "ke_init_heavy_mean": 0.9828065044630949,
+      "ke_init_heavy_to_light_ratio": 11.27518384816955,
+      "ke_init_light_mean": 0.08716545270546935,
+      "ke_init_max_over_mean": 5.99588181183401,
+      "rms_beat_over_g_low10_mean": 0.007518191759589875,
+      "rms_beat_over_g_upper90_mean": 0.038022655025362714
+    },
+    {
+      "N": 128,
+      "b": 3.0,
+      "corr_mass_ke_init": 0.6583575810842931,
+      "delta_m": 0.5,
+      "dw_over_g_low10_max": 0.5558620401343224,
+      "dw_over_g_low10_mean": 0.3995604130927735,
+      "dw_over_g_ratio_low10_to_upper90": 2.815189826147718,
+      "dw_over_g_upper90_max": 0.5394312151799301,
+      "dw_over_g_upper90_mean": 0.14193018509147165,
+      "k10": 12,
+      "ke_eq_site_mean": 0.5,
+      "ke_init_heavy_mean": 0.8836577073407428,
+      "ke_init_heavy_to_light_ratio": 13.555541410208491,
+      "ke_init_light_mean": 0.06518793168049138,
+      "ke_init_max_over_mean": 6.174197905812378,
+      "rms_beat_over_g_low10_mean": 0.004791854345347481,
+      "rms_beat_over_g_upper90_mean": 0.023315360234360837
+    },
+    {
+      "N": 128,
+      "b": 3.0,
+      "corr_mass_ke_init": 0.6654666113099443,
+      "delta_m": 0.6,
+      "dw_over_g_low10_max": 0.49769736219271316,
+      "dw_over_g_low10_mean": 0.3863856783566815,
+      "dw_over_g_ratio_low10_to_upper90": 2.9538563682381973,
+      "dw_over_g_upper90_max": 0.4861540229779424,
+      "dw_over_g_upper90_mean": 0.13080719919605907,
+      "k10": 12,
+      "ke_eq_site_mean": 0.5000000000000002,
+      "ke_init_heavy_mean": 0.9395584419704314,
+      "ke_init_heavy_to_light_ratio": 12.702497629533983,
+      "ke_init_light_mean": 0.07396643316712045,
+      "ke_init_max_over_mean": 6.350482458442552,
+      "rms_beat_over_g_low10_mean": 0.007069905312833108,
+      "rms_beat_over_g_upper90_mean": 0.024432517647565922
+    }
+  ],
+  "n6_crosscheck": {
+    "A_fu_0123": 0.0006659003423348378,
+    "M6_012_345": -0.003175815997340067,
+    "N": 6,
+    "T_00": 0.048072743542551824,
+    "T_01": 0.07732424446628923,
+    "T_05": 0.012727076215771764,
+    "b": 3.0,
+    "delta_m": 0.5,
+    "masses": [
+      0.9052013232708489,
+      0.5741673417172136,
+      1.4689012509637003,
+      1.1548801541072145,
+      1.4074892943188733,
+      1.0843012935089251
+    ],
+    "omega": [
+      1.593552116725049,
+      1.7700966657652246,
+      2.151874334628456,
+      2.252882271100636,
+      2.3118793983027803,
+      3.066833028917249
+    ],
+    "seed": 2026069806
+  },
+  "symbolic": {
+    "T_kk_coeff": "3/(4*w1**2)",
+    "T_kl_coeff": "3/(2*w1*w2)",
+    "T_offdiag_over_diag_factor": 2,
+    "diag_H4_coeff": "3/(8*w1**2)",
+    "eom_distinct_coeffs": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "induction_degree": "2*r + 2",
+    "kinetic_ordered_weights_2603_eq31_check": {
+      "note": "In sum_{k2,k3,k4} with unrestricted ordered indices, Wick contractions yield 12*pi*g^2*(1:3:3:1), whereas 2603.23347v2 Eq. (31) writes -2*g^2*pi*(1:9:9:1). Checked numerically below.",
+      "ordered_0_to_4_weight": 6,
+      "ordered_1_to_3_weight": 18,
+      "ordered_2_to_2_weight": 18,
+      "ordered_3_to_1_weight": 6,
+      "ratio_ordered_weights": [
+        1,
+        3,
+        3,
+        1
+      ]
+    },
+    "offdiag_H4_coeff": "3/(2*w1*w2)",
+    "rescaling_verified": true,
+    "six_wave_2_2_partitions": 9,
+    "six_wave_3_1_partitions": 1,
+    "six_wave_propagator_formula": "(1 * 72 * A1 * A2 * w_q) / (D_int^2 - w_q^2)",
+    "six_wave_sign": 1,
+    "six_wave_virtual_partition_count": 10,
+    "sympy_identities_verified": 11
+  },
+  "theorem": "T2_canonical_normal_form_and_6wave_hierarchy",
+  "verify_key_numbers": {
+    "M6_012_345_n6": -0.003175815997340067,
+    "T_00_n6": 0.048072743542551824,
+    "T_01_n6": 0.07732424446628923,
+    "dw_over_g_low10_b3_dm05": 0.3995604130927735,
+    "ke_heavy_light_ratio_dm05": 13.555541410208491,
+    "wick_ratio_0to4": 1.0004208223326128,
+    "wick_ratio_2to2": 0.9997966820793251
+  },
+  "wick_eq31_numerical_check": {
+    "I_initial": [
+      4.0,
+      2.0,
+      1.5,
+      1.0
+    ],
+    "M_unordered": 6.0,
+    "dI1_0to4_rk4": 0.0010444393385152478,
+    "dI1_0to4_theory": 0.001044,
+    "dI1_1to3_rk4": -0.0008281064804390107,
+    "dI1_1to3_theory": -0.0008280000000000001,
+    "dI1_2to2_rk4": -0.0003959194861034127,
+    "dI1_2to2_theory": -0.0003959999999999999,
+    "exact_ordered_sum_prefactor_pi_g2": 12,
+    "exact_ordered_sum_weights": [
+      1,
+      3,
+      3,
+      1
+    ],
+    "exact_unordered_partition_weights": [
+      1,
+      3,
+      3,
+      1
+    ],
+    "exact_unordered_prefactor_pi_g2": 72,
+    "g": 0.001,
+    "n_mc_phases": 50000,
+    "note_2603_eq31_comparison": "With I_k = E_k/omega_k = |a_k|^2 and A = W/(4 sqrt(w1 w2 w3 w4)), exact Wick/Dyson yields -12*pi*g^2 * sum_{ordered k2,k3,k4} A^2 (1*C_04 + 3*C_31 + 3*C_22 + 1*C_13) for distinct modes, i.e. -12*pi on (0<->4, 1<->3) and -36*pi on (3<->1, 2<->2), vs Eq. (31)'s -2*pi and -18*pi (factors of 6 and 2 respectively). Even with I_k = (1/2) E_k/w_k convention, the ratio 18/2=9 vs 36/12=3 differs by 3x.",
+    "ratio_rk4_over_theory_0to4": 1.0004208223326128,
+    "ratio_rk4_over_theory_1to3": 1.0001285995640226,
+    "ratio_rk4_over_theory_2to2": 0.9997966820793251,
+    "t": 1.0
+  }
+}
